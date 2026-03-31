@@ -1,0 +1,14 @@
+langchain<0.4,>=0.3.14
+langchain-openai>=0.2.14
+langchain-community>=0.3.14
+langgraph<0.3,>=0.2.60
+streamlit>=1.39.0
+pandas>=2.2.0
+python-dotenv>=1.0.0
+rank-bm25>=0.2.2
+
+[crew]
+crewai>=0.86.0
+
+[dev]
+pytest>=8.0.0

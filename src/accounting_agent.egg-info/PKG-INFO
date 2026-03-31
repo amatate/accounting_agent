@@ -1,0 +1,61 @@
+Metadata-Version: 2.4
+Name: accounting-agent
+Version: 0.1.0
+Summary: Enterprise finance agent demos (LangGraph + LangChain + CrewAI)
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: langchain<0.4,>=0.3.14
+Requires-Dist: langchain-openai>=0.2.14
+Requires-Dist: langchain-community>=0.3.14
+Requires-Dist: langgraph<0.3,>=0.2.60
+Requires-Dist: streamlit>=1.39.0
+Requires-Dist: pandas>=2.2.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: rank-bm25>=0.2.2
+Provides-Extra: crew
+Requires-Dist: crewai>=0.86.0; extra == "crew"
+Provides-Extra: dev
+Requires-Dist: pytest>=8.0.0; extra == "dev"
+
+# 企业财务智能体 Demo
+
+面向产品演示的 **M0 Mock 数据** 方案：LangGraph 主编排、LangChain Tools / 政策检索、费控灰区场景下 CrewAI 多角色合议。
+
+## 快速开始
+
+```bash
+cd /path/to/accounting_agent
+python3.11 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+cp .env.example .env
+# 可选：填入 OPENAI_API_KEY 以获得更自然的 LLM 叙述；不填则使用规则与模板兜底
+#
+# 可选合议（CrewAI 依赖较重，默认不安装；失败时请仅使用默认 fallback）：
+#   pip install -e ".[crew]"
+#
+# 强制跳过 Crew 调用（即使已安装）：
+#   export FINANCE_DEMO_SKIP_CREW=1
+
+streamlit run src/fin_demo/app/streamlit_app.py
+```
+
+浏览器打开 Streamlit 提示的地址；建议演示时勾选 **演示模式（预生成兜底）** 以降低超时风险。
+
+## 仓库结构
+
+- `data/demo/`：SQLite 种子与说明
+- `data/policies/`：费控政策片段（RAG）
+- `src/fin_demo/graphs/`：三条 LangGraph 工作流
+- `src/fin_demo/tools/`：Mock 采购 / 金蝶 / 汇联易 + 只读 SQL
+- `ab/runs/`：A/B 记录（jsonl，默认 gitignore）
+
+## 文档
+
+- [docs/PRD.md](docs/PRD.md)
+- [docs/demo-script.md](docs/demo-script.md)
+
+## 阶段说明
+
+- **M0（本仓库）**：Mock 数据与预置异常，不连接生产系统。
+- **M1**：对接自研采购、金蝶、汇联易只读接口或日文件，仍人工终审。
